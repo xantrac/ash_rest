@@ -64,8 +64,8 @@ defmodule AshRest.Acceptance.GenericRoutesTest do
     test "an exception is a generic 500" do
       Router
       |> post("/notes/explode", %{}, status: 500)
-      |> assert_error(500, "unknown_error")
-      |> then(&assert(&1["message"] == "Something went wrong"))
+      |> assert_error(500, "internal_error")
+      |> then(&assert(&1["message"] =~ ~r/\ASomething went wrong\. Unique error id: \S+\z/))
     end
   end
 

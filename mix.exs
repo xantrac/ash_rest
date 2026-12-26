@@ -13,7 +13,7 @@ defmodule AshRest.MixProject do
     [
       app: :ash_rest,
       version: @version,
-      elixir: "~> 1.15",
+      elixir: "~> 1.18",
       description: @description,
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
@@ -75,10 +75,8 @@ defmodule AshRest.MixProject do
 
   defp deps do
     [
-      {:ash, "~> 3.37"},
-      {:ash_rpc,
-       git: "https://github.com/ash-project/ash_rpc.git",
-       ref: "741a85569e2af5ab8025d8bb2b1cb8f6a25ab6f4"},
+      {:ash, "~> 3.40 and >= 3.40.1"},
+      {:ash_rpc, "~> 0.3.0"},
       {:spark, "~> 2.2"},
       {:plug, "~> 1.14"},
       {:jason, "~> 1.4"},

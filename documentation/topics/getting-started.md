@@ -11,7 +11,7 @@ mount and a test.
 
 ## 1. Install
 
-AshRest needs Elixir 1.15 or later and Ash 3.37 or later. If you upgrade Ash to get there, recent
+AshRest needs Elixir 1.18 or later and Ash 3.40.1 or later. If you upgrade Ash to get there, recent
 Ash releases also require `config :ash, :default_string_length_count` (`:codepoints` for new apps)
 once a string has a `min_length`/`max_length` constraint.
 
@@ -27,8 +27,8 @@ def deps do
 end
 ```
 
-AshRest depends on [`ash_rpc`](https://github.com/ash-project/ash_rpc) through a pinned git
-reference; Mix fetches it for you. Then add `:ash_rest` to `import_deps` in `.formatter.exs`:
+AshRest depends on [`ash_rpc`](https://hex.pm/packages/ash_rpc) `~> 0.3.0`; Mix fetches it for
+you. Then add `:ash_rest` to `import_deps` in `.formatter.exs`:
 
 ```elixir
 [

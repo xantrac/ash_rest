@@ -20,13 +20,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `maxLength`, `minimum` / `maximum`, `exclusiveMinimum` / `exclusiveMaximum`, `minItems` /
   `maxItems`.
 
+### Changed
+
+- `ash_rpc` comes from Hex (`~> 0.3.0`) instead of a pinned git reference. This raises the minimum
+  versions to Elixir 1.18 and Ash 3.40.1.
+- An unexpected exception is sent as `internal_error` (was `unknown_error`), with an error id in
+  the message that is also logged. With `show_raised_errors? true` it is still `unknown_error`.
+- A create, update or delete without a required tenant is sent as `tenant_required` (was
+  `invalid_changes`).
+- The messages of `tenant_required` and `forbidden_field` errors no longer name the resource
+  module.
+- An error handler that returns anything but a map or `nil` gives a `500 internal_error`.
+- An error on a field of a map inside a union value names that field in `details[].field`
+  (`content.url`, was `content`).
+
 ### Fixed
 
 - The default description of a resource schema uses the right article ("An item record.").
 
 ### Documentation
 
-- Minimum versions (Elixir 1.15, Ash 3.37) and the Ash string length setting an upgrade may need.
+- Minimum versions and the Ash string length setting an upgrade may need.
 - Rejecting unauthenticated requests with the error envelope.
 
 ## v0.1.0 (unreleased)
