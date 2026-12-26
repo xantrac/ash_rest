@@ -88,8 +88,9 @@ Common codes from running the action:
 | `unknown_field`, `unknown_filter_operator`, `invalid_filter_value` | bad `filter` or `sort` |
 | `invalid_keyset` | a `page[after]`/`page[before]` cursor that cannot be decoded |
 | `filter_not_supported`, `sort_not_supported`, `pagination_not_supported` | the route or action does not take `filter`, `sort` or `page` |
-| `unknown_error` | an unexpected exception (see `show_raised_errors?`) |
-| `internal_error` | an error ash_rpc could not report (a failing error handler, or a handler that dropped every error) |
+| `tenant_required` | the resource is multitenant and the request has no tenant |
+| `internal_error` | an unexpected exception, a failing error handler, or a handler that dropped every error |
+| `unknown_error` | an unexpected exception with `show_raised_errors? true` |
 
 ## Errors raised by AshRest itself
 
@@ -122,13 +123,13 @@ form-encoded body arriving as parsed params is still a `415`.
 ## Unexpected exceptions and `show_raised_errors?`
 
 By default an exception raised while running an action is logged and answered with a generic
-`500`:
+`500`. The id in the message is also in the log entry:
 
 ```json
-{"error": {"code": "unknown_error", "message": "Something went wrong", "status": 500}}
+{"error": {"code": "internal_error", "message": "Something went wrong. Unique error id: 6e453dad-e619-4369-bb9e-f92473fc4a76", "status": 500}}
 ```
 
-With `show_raised_errors? true` the exception's message is sent instead:
+With `show_raised_errors? true` the exception's message is sent instead, as `unknown_error`:
 
 ```json
 {"error": {"code": "unknown_error", "message": "** (RuntimeError) boom", "status": 500}}
@@ -149,8 +150,8 @@ use AshRest.Router, domains: [MyApp.Blog], show_raised_errors?: true
 > #### Development only {: .warning}
 >
 > `show_raised_errors?` exposes internals. It also changes how every Ash error is rendered:
-> ash_rpc then names errors after their exception module and drops their `fields`
-> (the raised-error path of `AshRpc.Errors`), so `details[].field` is `null` for validation errors
+> ash_rpc then names errors after their exception module and drops their `fields`,
+> so `details[].field` is `null` for validation errors
 > (`{"code": "required", "message": "attribute title is required"}` without a `title` field)
 > and `details` is left out for single errors. AshRest maps the forbidden exceptions
 > (`policy`, `must_pass_strict_check`, `domain_requires_actor`) back to `"forbidden"` / `403`,
@@ -205,6 +206,9 @@ request's Ash context. With the handler above, `POST /posts` with `{}` responds:
 
 Returning `nil` drops an error. If every error of a response is dropped, the client gets a
 generic `500 internal_error` with the message `"An error occurred"`.
+
+A handler that raises, or returns anything but a map or `nil`, replaces the error with a
+`500 internal_error`. The failure is logged under the error id in the message.
 
 Handlers apply to the errors of running the action (the Ash errors). Errors that `ash_rpc` finds
 while checking the request against the API description before running anything (such as

@@ -161,7 +161,7 @@ defmodule AshRest.Acceptance.RecordsTest do
 
       Router
       |> post("/posts", %{title: "x", content: %{link: %{}}}, status: 400)
-      |> assert_error_detail("content", "invalid_attribute")
+      |> assert_error_detail("content.url", "invalid_attribute")
 
       Router
       |> post("/posts", %{title: "x", content: %{nope: 1}}, status: 400)

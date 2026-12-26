@@ -20,8 +20,8 @@ errors                            -> {"error": {"status": 400, "code": "required
 
 > #### Status {: .warning}
 >
-> AshRest is pre-1.0 and depends on [`ash_rpc`](https://github.com/ash-project/ash_rpc),
-> which is not released on Hex yet (it is pulled in from GitHub at a pinned commit).
+> AshRest is pre-1.0 and depends on [`ash_rpc`](https://hex.pm/packages/ash_rpc) 0.3,
+> which is pre-1.0 too.
 > Expect breaking changes until both reach 1.0.
 
 ## Why
@@ -42,14 +42,13 @@ result becomes a status code and a flat JSON response.
 
 ## Installation
 
-AshRest needs Elixir 1.15 or later and Ash 3.37 or later (`{:ash, "~> 3.37"}`). If you upgrade
+AshRest needs Elixir 1.18 or later and Ash 3.40.1 or later. If you upgrade
 Ash to get there, note that recent Ash releases also require
 `config :ash, :default_string_length_count` (`:codepoints` for new apps) as soon as a string
 attribute or argument has a `min_length`/`max_length` constraint.
 
-AshRest is not on Hex yet. Add it from GitHub. `ash_rpc` comes along as a git dependency of
-AshRest, so you don't need to list it yourself. If you do depend on `ash_rpc` directly, use the
-same commit as AshRest or `override: true`.
+AshRest is not on Hex yet. Add it from GitHub. `ash_rpc` (`~> 0.3.0`) comes along from Hex as a
+dependency of AshRest, so you don't need to list it yourself.
 
 ```elixir
 def deps do
